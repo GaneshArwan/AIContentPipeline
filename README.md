@@ -1,52 +1,51 @@
 # AIContentPipeline
 
-[![Next.js 15](https://img.shields.io/badge/Next.js-15.5-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-black?logo=next.js&logoColor=white)](https://nextjs.org/)
 [![LangChain.js](https://img.shields.io/badge/LangChain.js-latest-green?logo=langchain)](https://js.langchain.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-AIContentPipeline is a Next.js application that runs a 5-step sequential pipeline to generate content. It uses LangChain.js to interface with external LLM APIs (Gemini, OpenAI, Anthropic) or local inference servers. The application is entirely client-side driven and stateless.
+A Next.js app that generates content in five sequential steps: research, outline, draft, SEO, and social posts. It uses LangChain.js to call Gemini, OpenAI, Anthropic, or a local inference server. The app is stateless and has no database.
 
-## Live Demo
+## Live demo
 
-Live Deployment: [ai-content-pipeline-one.vercel.app](https://ai-content-pipeline-one.vercel.app/)
+Live deployment: [ai-content-pipeline-one.vercel.app](https://ai-content-pipeline-one.vercel.app/)
 
-![Live Demo](docs/media/demo.gif)
+![Walkthrough of the pipeline workspace and per-step configuration](docs/media/demo.gif)
 
-[Watch full MP4 walkthrough](docs/media/demo.mp4)
+[Watch the MP4 walkthrough](docs/media/demo.mp4)
 
 ## Screenshots
 
-| Pipeline Workspace | Step & Execution Log |
+| Pipeline workspace | Pipeline log |
 | :---: | :---: |
-| ![Pipeline Workspace](docs/media/screenshot-desktop.png) | ![Step & Execution Log](docs/media/screenshot-interactive.png) |
+| ![Five-step progress bar and primary provider selector](docs/media/screenshot-desktop.png) | ![Pipeline log listing Research, Outline, Draft, SEO, and Social as pending](docs/media/screenshot-interactive.png) |
 
 ---
 
-## Technical Architecture
+## Architecture
 
-The system operates without a database or backend storage. It uses a "Bring Your Own Key" (BYOK) model.
+The app has no database or backend storage. Users bring their own API keys.
 
-### Pipeline Logic
-1.  **Orchestration**: Supports Gemini, OpenAI, Anthropic, and Local (OpenAI-compatible) providers. Users can set a single global provider or configure specific providers for individual steps.
-2.  **Execution**: Built on Next.js 15 App Router. The backend uses Server-Sent Events (SSE) to stream generation progress to the client.
-3.  **Chains**: Uses LangChain (LCEL) to define isolated prompt chains for each step.
-4.  **Context**: The output of each step is passed as context into the subsequent step.
-
----
-
-## Security Model
-
-The application uses volatile memory for credentials.
-
-- **Client-Side Keys**: API keys are provided via the UI and kept in React state.
-- **No Persistence**: Keys are not saved to `localStorage`, databases, or cookies. Reloading the page clears the keys.
-- **Local Provider**: The application supports connecting to local inference endpoints (e.g., `http://localhost:11434/v1`) to run the pipeline without sending data to external APIs.
+- **Providers:** Gemini, OpenAI, Anthropic, and local OpenAI-compatible servers. You can set one global provider or choose a provider for each step.
+- **Execution:** The app runs on the Next.js 15 App Router. The backend streams generation progress to the client with Server-Sent Events (SSE).
+- **Chains:** Each step is an isolated LangChain (LCEL) prompt chain.
+- **Context:** The output of each step becomes the input context of the next step.
 
 ---
 
-## Workflow Execution Flow
+## Security model
 
-The pipeline executes five steps in order. Users can review and edit the output of each step before proceeding to the next.
+Credentials live in memory only.
+
+- API keys are entered in the UI and kept in React state.
+- Keys are never written to `localStorage`, a database, or cookies. Reloading the page clears them.
+- A local provider (for example `http://localhost:11434/v1`) lets you run the pipeline without sending data to an external API.
+
+---
+
+## Workflow
+
+The pipeline runs five steps in order. You can review and edit the output of each step before moving to the next one.
 
 ```mermaid
 graph TD
@@ -60,7 +59,7 @@ graph TD
 
 ---
 
-## Directory Structure
+## Directory structure
 
 ```text
 aicontentpipeline/
@@ -95,28 +94,19 @@ aicontentpipeline/
 
 ## Installation
 
-### Prerequisites
-- Node.js 20.x or higher
+Requires Node.js 20.x or later.
 
-### Setup
+```bash
+git clone https://github.com/GaneshArwan/AIContentPipeline.git
+cd AIContentPipeline
+npm install
+npm run dev
+```
 
-1.  **Clone Repository**
-    ```bash
-    git clone https://github.com/GaneshArwan/AIContentPipeline.git
-    cd AIContentPipeline
-    npm install
-    ```
-
-2.  **Start Development Server**
-    ```bash
-    npm run dev
-    ```
-
-3.  **Usage**
-    Open `http://localhost:3000` in a browser. Input a topic, provide the necessary API keys, and click Execute.
+Open `http://localhost:3000`, enter a topic and your API keys, then run the pipeline.
 
 ---
 
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See `LICENSE` for details.
