@@ -16,7 +16,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "autoprefixer": "^10.7.1",
     "clsx": "^2.1.1",
-    "framer-motion": "^12.39.0",
+    "framer-motion": "^15.0.3",
     "jszip": "^3.10.2",
     "lucide-react": "^0.453.0",
     "next": "^16.5.1",
