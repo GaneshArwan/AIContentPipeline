@@ -9,17 +9,17 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@langchain/anthropic": "^1.6.9",
+    "@langchain/anthropic": "^1.6.12",
     "@langchain/core": "^1.1.48",
-    "@langchain/google-genai": "^2.3.9",
-    "@langchain/openai": "^1.8.8",
+    "@langchain/google-genai": "^2.3.12",
+    "@langchain/openai": "^1.9.1",
     "@tailwindcss/typography": "^0.5.19",
     "autoprefixer": "^10.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",
     "jszip": "^3.10.2",
     "lucide-react": "^0.453.0",
-    "next": "^16.5.1",
+    "next": "^16.5.3",
     "openai": "^6.38.0",
     "postcss": "^8.5.10",
     "react": "^18.3.1",
@@ -40,7 +40,7 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "^16.5.3",
     "typescript": "^5"
   }
 }
