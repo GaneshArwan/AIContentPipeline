@@ -49,6 +49,11 @@ body {
   * {
     @apply border-emerald-500/10;
   }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
 
 /* Noise Texture Overlay */
@@ -78,26 +83,28 @@ body {
   filter: blur(80px);
 }
 
-.glass-card {
-  @apply bg-emerald-950/30 border border-emerald-500/10 backdrop-blur-2xl relative overflow-hidden;
-  box-shadow: 
-    0 8px 32px -1px rgba(0, 0, 0, 0.3),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.03);
-}
+@layer components {
+  .glass-card {
+    @apply bg-emerald-950/30 border border-emerald-500/10 backdrop-blur-2xl relative overflow-hidden;
+    box-shadow: 
+      0 8px 32px -1px rgba(0, 0, 0, 0.3),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.03);
+  }
 
-.glass-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
-  opacity: 0.3;
-}
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+    opacity: 0.3;
+  }
 
-.glass-input {
-  @apply bg-emerald-950/20 border border-emerald-500/10 backdrop-blur-2xl focus:border-emerald-500/40 focus:ring-2 focus:ring-emerald-500/10 transition-all outline-none;
+  .glass-input {
+    @apply bg-emerald-950/20 border border-emerald-500/10 backdrop-blur-2xl focus:border-emerald-500/40 focus:ring-2 focus:ring-emerald-500/10 transition-all outline-none;
+  }
 }
 
 .glow-emerald {
